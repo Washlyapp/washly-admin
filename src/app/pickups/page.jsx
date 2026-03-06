@@ -6,10 +6,11 @@ import Navbar from '@/components/Navbar';
 const REFRESH_MS = 30_000;
 
 const STATUS_META = {
-  PENDING:   { label: 'Pending',   bg: 'bg-amber-50',  text: 'text-amber-700',  ring: 'ring-amber-200' },
-  CONFIRMED: { label: 'Confirmed', bg: 'bg-blue-50',   text: 'text-blue-700',   ring: 'ring-blue-200'  },
-  COMPLETED: { label: 'Completed', bg: 'bg-green-50',  text: 'text-green-700',  ring: 'ring-green-200' },
-  CANCELLED: { label: 'Cancelled', bg: 'bg-gray-100',  text: 'text-gray-500',   ring: 'ring-gray-200'  },
+  PENDING:     { label: 'Pending',     bg: 'bg-amber-50',   text: 'text-amber-700',   ring: 'ring-amber-200'  },
+  CONFIRMED:   { label: 'Confirmed',   bg: 'bg-blue-50',    text: 'text-blue-700',    ring: 'ring-blue-200'   },
+  IN_PROGRESS: { label: 'In Progress', bg: 'bg-indigo-50',  text: 'text-indigo-700',  ring: 'ring-indigo-200' },
+  COMPLETED:   { label: 'Completed',   bg: 'bg-green-50',   text: 'text-green-700',   ring: 'ring-green-200'  },
+  CANCELLED:   { label: 'Cancelled',   bg: 'bg-gray-100',   text: 'text-gray-500',    ring: 'ring-gray-200'   },
 };
 
 const ALL_STATUSES = Object.keys(STATUS_META);
