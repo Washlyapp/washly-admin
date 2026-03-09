@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const { data: users, error } = await supabaseAdmin
-    .from('users')
+    .from('profiles')
     .select('*')
     .order('created_at', { ascending: false });
 
@@ -15,10 +15,9 @@ export async function GET() {
 
   const mapped = users.map((u) => ({
     id:        u.id,
-    name:      u.name,
+    name:      [u.first_name, u.last_name].filter(Boolean).join(' ') || null,
     email:     u.email,
     phone:     u.phone,
-    address:   u.address,
     createdAt: u.created_at,
   }));
 

@@ -35,7 +35,7 @@ function RefreshBar({ lastUpdated, countdown, onRefresh }) {
   );
 }
 
-const COL_HEADERS = ['Name', 'Email', 'Phone', 'Address', 'Signed Up'];
+const COL_HEADERS = ['Name', 'Email', 'Phone', 'Signed Up'];
 
 export default function UsersPage() {
   const [users,       setUsers]       = useState([]);
@@ -146,9 +146,6 @@ export default function UsersPage() {
                       </td>
                       <td className="px-5 py-4 text-sm text-gray-600 whitespace-nowrap">
                         {user.phone || <span className="text-gray-300">—</span>}
-                      </td>
-                      <td className="px-5 py-4 text-sm text-gray-600 max-w-xs truncate" title={user.address}>
-                        {user.address || <span className="text-gray-300">—</span>}
                       </td>
                       <td className="px-5 py-4 text-sm text-gray-500 whitespace-nowrap">
                         {fmtDate(user.createdAt)}

@@ -13,12 +13,12 @@ export async function GET() {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  // Get all users from the users table and build a lookup map
-  const { data: users } = await supabaseAdmin.from('users').select('*');
+  // Get all profiles and build a lookup map
+  const { data: profiles } = await supabaseAdmin.from('profiles').select('*');
   const userMap = {};
-  for (const u of (users || [])) {
+  for (const u of (profiles || [])) {
     userMap[u.id] = {
-      name:  u.name,
+      name:  [u.first_name, u.last_name].filter(Boolean).join(' ') || null,
       email: u.email,
       phone: u.phone,
     };
