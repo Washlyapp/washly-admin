@@ -33,9 +33,10 @@ export async function updateSession(request) {
   const { pathname } = request.nextUrl
 
   // Public routes that don't require authentication
+  // All /api/ routes handle their own auth via Bearer token
   const isPublicRoute =
     pathname === '/login' ||
-    pathname.startsWith('/api/auth/')
+    pathname.startsWith('/api/')
 
   if (!user && !isPublicRoute) {
     const loginUrl = new URL('/login', request.url)

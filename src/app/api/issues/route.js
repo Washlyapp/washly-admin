@@ -3,6 +3,12 @@ import { supabaseAdmin } from '@/lib/supabase-server'
 
 export const dynamic = 'force-dynamic'
 
+function safeJsonArray(val) {
+  if (Array.isArray(val)) return val
+  if (typeof val === 'string') try { const p = JSON.parse(val); if (Array.isArray(p)) return p } catch {}
+  return []
+}
+
 export async function GET(request) {
   const { searchParams } = new URL(request.url)
   const status = searchParams.get('status') // OPEN, IN_PROGRESS, RESOLVED, or null for all
@@ -68,7 +74,7 @@ export async function GET(request) {
       serviceType: o.service_type,
       category: i.category,
       description: i.description,
-      photoUrls: i.photo_urls || [],
+      photoUrls: safeJsonArray(i.photo_urls),
       status: i.status,
       resolutionNotes: i.resolution_notes,
       resolutionType: i.resolution_type,

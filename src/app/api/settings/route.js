@@ -68,11 +68,11 @@ export async function GET(request) {
       return NextResponse.json({ ...DEFAULTS })
     }
 
-    // Merge stored values over defaults
+    // Deep-merge stored values over defaults so missing fields get filled
     const settings = { ...DEFAULTS }
     for (const row of rows || []) {
-      if (DEFAULTS[row.key] !== undefined) {
-        settings[row.key] = row.value
+      if (DEFAULTS[row.key] !== undefined && row.value && typeof row.value === 'object') {
+        settings[row.key] = { ...DEFAULTS[row.key], ...row.value }
       }
     }
 

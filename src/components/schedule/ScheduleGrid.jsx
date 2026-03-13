@@ -18,19 +18,19 @@ const SLOT_LABELS = {
 }
 
 const STATUS_META = {
-  ORDER_PLACED:            { label: 'Order Placed',               color: 'blue' },
-  PICKUP_ASSIGNED:         { label: 'Pickup Assigned',            color: 'blue' },
-  DRIVER_EN_ROUTE_PICKUP:  { label: 'Driver En Route',            color: 'blue' },
+  ORDER_PLACED:            { label: 'Order Placed',               color: 'orange' },
+  PICKUP_ASSIGNED:         { label: 'Pickup Assigned',            color: 'orange' },
+  DRIVER_EN_ROUTE_PICKUP:  { label: 'Driver En Route',            color: 'yellow' },
   CLEANING_COMPLETE:       { label: 'Cleaning Complete',          color: 'green' },
-  DELIVERY_ASSIGNED:       { label: 'Delivery Assigned',          color: 'blue' },
-  DRIVER_EN_ROUTE_DELIVERY:{ label: 'Driver En Route (Delivery)', color: 'blue' },
+  DELIVERY_ASSIGNED:       { label: 'Delivery Assigned',          color: 'orange' },
+  DRIVER_EN_ROUTE_DELIVERY:{ label: 'Driver En Route (Delivery)', color: 'yellow' },
 }
 
 const BADGE_COLORS = {
-  blue:  'bg-blue-50 text-blue-700 ring-blue-600/20',
-  green: 'bg-green-50 text-green-700 ring-green-600/20',
-  amber: 'bg-amber-50 text-amber-700 ring-amber-600/20',
-  red:   'bg-red-50 text-red-700 ring-red-600/20',
+  orange: 'bg-orange-50 text-orange-700 ring-orange-600/20',
+  yellow: 'bg-amber-50 text-amber-700 ring-amber-600/20',
+  green:  'bg-green-50 text-green-700 ring-green-600/20',
+  red:    'bg-red-50 text-red-700 ring-red-600/20',
 }
 
 const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']

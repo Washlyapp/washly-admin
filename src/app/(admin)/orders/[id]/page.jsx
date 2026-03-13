@@ -10,30 +10,34 @@ import { authFetch } from '@/lib/api'
    ═══════════════════════════════════════════════════════════ */
 
 const STATUS_META = {
-  ORDER_PLACED:            { label: 'Order Placed',            color: 'blue' },
-  PICKUP_ASSIGNED:         { label: 'Pickup Assigned',         color: 'blue' },
-  DRIVER_EN_ROUTE_PICKUP:  { label: 'Driver En Route (Pickup)',color: 'blue' },
-  PICKED_UP:               { label: 'Picked Up',               color: 'blue' },
-  DELIVERED_TO_FACILITY:   { label: 'At Facility',             color: 'blue' },
-  RECEIVED_BY_FACILITY:    { label: 'Received by Facility',    color: 'blue' },
-  INTAKE_COMPLETE:         { label: 'Intake Complete',         color: 'blue' },
-  CLEANING_IN_PROGRESS:    { label: 'Cleaning In Progress',    color: 'blue' },
-  CLEANING_COMPLETE:       { label: 'Cleaning Complete',       color: 'blue' },
-  DELIVERY_ASSIGNED:       { label: 'Delivery Assigned',       color: 'blue' },
-  DRIVER_EN_ROUTE_DELIVERY:{ label: 'Driver En Route (Delivery)', color: 'blue' },
+  // 🟠 Orange — Admin must act now (assign drivers)
+  ORDER_PLACED:            { label: 'Order Placed',            color: 'orange' },
+  PICKUP_ASSIGNED:         { label: 'Pickup Assigned',         color: 'orange' },
+  DELIVERY_ASSIGNED:       { label: 'Delivery Assigned',       color: 'orange' },
+  // 🟡 Yellow — In transit / at facility intake, admin action soon
+  DRIVER_EN_ROUTE_PICKUP:  { label: 'Driver En Route (Pickup)',color: 'yellow' },
+  DELIVERED_TO_FACILITY:   { label: 'At Facility',             color: 'yellow' },
+  INTAKE_COMPLETE:         { label: 'Intake Complete',         color: 'yellow' },
+  DRIVER_EN_ROUTE_DELIVERY:{ label: 'Driver En Route (Delivery)', color: 'yellow' },
+  // 🟢 Green — In good hands, nothing to do
+  PICKED_UP:               { label: 'Picked Up',               color: 'green' },
+  RECEIVED_BY_FACILITY:    { label: 'Received by Facility',    color: 'green' },
+  CLEANING_IN_PROGRESS:    { label: 'Cleaning In Progress',    color: 'green' },
+  CLEANING_COMPLETE:       { label: 'Cleaning Complete',       color: 'green' },
   DELIVERED:               { label: 'Delivered',               color: 'green' },
-  COMPLETED:               { label: 'Completed',              color: 'green' },
+  COMPLETED:               { label: 'Completed',               color: 'green' },
+  // 🔴 Red — Problems
   PICKUP_FAILED:           { label: 'Pickup Failed',           color: 'red' },
-  BILLING_REVIEW:          { label: 'Billing Review',          color: 'amber' },
+  BILLING_REVIEW:          { label: 'Billing Review',          color: 'red' },
   ISSUE_REPORTED:          { label: 'Issue Reported',          color: 'red' },
-  CANCELLED:               { label: 'Cancelled',              color: 'red' },
+  CANCELLED:               { label: 'Cancelled',               color: 'red' },
 }
 
 const BADGE_COLORS = {
-  blue:  'bg-blue-50 text-blue-700 ring-blue-600/20',
-  green: 'bg-green-50 text-green-700 ring-green-600/20',
-  amber: 'bg-amber-50 text-amber-700 ring-amber-600/20',
-  red:   'bg-red-50 text-red-700 ring-red-600/20',
+  orange: 'bg-orange-50 text-orange-700 ring-orange-600/20',
+  yellow: 'bg-amber-50 text-amber-700 ring-amber-600/20',
+  green:  'bg-green-50 text-green-700 ring-green-600/20',
+  red:    'bg-red-50 text-red-700 ring-red-600/20',
 }
 
 function statusLabel(s) { return STATUS_META[s]?.label || s }
@@ -773,7 +777,7 @@ export default function OrderDetailPage() {
           type="Pickup"
           currentDate={order.pickup.date}
           currentSlot={order.pickup.slot}
-          onSave={(date, slot) => updateOrder({ pickup_date: date, pickup_slot: slot || undefined })}
+          onSave={(date, slot) => updateOrder({ pickup_date: date, pickup_slot: slot || undefined, pickup_driver_id: null, status: 'ORDER_PLACED' })}
           onClose={() => setModal(null)}
         />
       )}
@@ -783,7 +787,7 @@ export default function OrderDetailPage() {
           type="Delivery"
           currentDate={order.delivery.date}
           currentSlot={order.delivery.slot}
-          onSave={(date, slot) => updateOrder({ delivery_date: date, delivery_slot: slot || undefined })}
+          onSave={(date, slot) => updateOrder({ delivery_date: date, delivery_slot: slot || undefined, delivery_driver_id: null, status: 'CLEANING_COMPLETE' })}
           onClose={() => setModal(null)}
         />
       )}

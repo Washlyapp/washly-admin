@@ -3,6 +3,12 @@ import { supabaseAdmin } from '@/lib/supabase-server'
 
 export const dynamic = 'force-dynamic'
 
+function safeJsonArray(val) {
+  if (Array.isArray(val)) return val
+  if (typeof val === 'string') try { const p = JSON.parse(val); if (Array.isArray(p)) return p } catch {}
+  return []
+}
+
 /** Safely run a Supabase query — returns [] on error (e.g. table missing). */
 async function safeList(query) {
   const { data, error } = await query
@@ -162,7 +168,7 @@ export async function GET(_request, { params }) {
       id: i.id,
       category: i.category,
       description: i.description,
-      photoUrls: i.photo_urls || [],
+      photoUrls: safeJsonArray(i.photo_urls),
       status: i.status,
       resolutionNotes: i.resolution_notes,
       resolutionType: i.resolution_type,
